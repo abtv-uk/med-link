@@ -58,7 +58,7 @@ Notes on the static export:
 
 - The build sets `basePath`/`assetPrefix` to `/Med-Link` when `GITHUB_PAGES=true` (set by the workflow), so assets resolve correctly under `https://abtv-uk.github.io/Med-Link/`.
 - `/patient/[id]` is a dynamic route, but static export can only pre-render known paths, so it pre-renders a single placeholder shell. A custom 404 page (`scripts/gh-pages-404.html`, copied over Next's generated `out/404.html` by the `postbuild` script) redirects any unmatched `/patient/<id>` URL to that shell with the real ID passed as `?id=...`, which the page reads client-side.
-- Note: the in-app "generate QR from saved patient" action (`generateQRFromPatient` in `app/page.tsx`) currently encodes a hardcoded Vercel URL rather than the current origin, so those particular QR codes won't point at the GitHub Pages deployment as-is.
+- QR codes generated from a saved patient (`generateQRFromPatient` in `app/page.tsx`) are built from `window.location.origin` plus `NEXT_PUBLIC_BASE_PATH` (set to `/Med-Link` on GitHub Pages), so they point at wherever the app is actually running rather than a hardcoded URL.
 
 ## License
 
