@@ -1687,7 +1687,8 @@ export default function EmergencyAssessment() {
   const generateQRFromPatient = async (patient: QRData) => {
     if (!data) return;
     try {
-      const qrUrl = `https://hack4-gaza-jxzyi4ege-yaqubs-projects-b2a15bac.vercel.app/patient/${data.patientId}`;
+      const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+      const qrUrl = `${window.location.origin}${basePath}/patient/${data.patientId}`;
       const qrCodeDataURL = await QRCode.toDataURL(qrUrl);
 
       setQrCodeDataURL(qrCodeDataURL);
