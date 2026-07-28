@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "build": "next build",
+    "postbuild": "node scripts/copy-404.mjs",
     "dev": "next dev",
     "lint": "next lint",
     "start": "next start"

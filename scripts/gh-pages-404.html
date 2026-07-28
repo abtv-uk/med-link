@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Med-Link</title>
+    <script>
+      // GitHub Pages serves this file for any unknown path (e.g. a deep link
+      // like /patient/<id>). Redirect to the pre-built page for that route,
+      // keeping the original id in a query param so the client can read it.
+      (function () {
+        var basePath = "/Med-Link";
+        var path = window.location.pathname.slice(basePath.length);
+        var match = path.match(/^\/patient\/([^/]+)\/?$/);
+        if (match) {
+          window.location.replace(
+            basePath + "/patient/placeholder/?id=" + encodeURIComponent(match[1])
+          );
+        } else {
+          window.location.replace(basePath + "/");
+        }
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

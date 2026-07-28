@@ -2,7 +2,7 @@
 
 An offline-first tool for first responders to record a patient's A-E primary survey assessment and hand it off to the next clinician via a QR code — no network connection required at the point of care.
 
-**Live demo:** not yet deployed. This repo is a Next.js app that could be published to GitHub Pages; a `Live demo` link will be added here once that's set up.
+**Live demo:** https://abtv-uk.github.io/Med-Link/ (deploys automatically from `main` via GitHub Actions — see [Deployment](#deployment) below; the URL goes live after the first successful workflow run and Pages being enabled in repo settings).
 
 ## The problem
 
@@ -44,6 +44,21 @@ npm run lint    # lint the project
 ```
 
 If you want the Supabase-backed features (saving/looking up patients online) to work, set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in a `.env.local` file. The QR generate/scan flow itself does not require these.
+
+## Deployment
+
+The app is statically exported (`output: "export"` in `next.config.mjs`) and deployed to GitHub Pages by [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) on every push to `main`.
+
+One-time setup, in the repo's GitHub settings:
+
+1. **Settings → Pages → Build and deployment → Source:** select **GitHub Actions**.
+2. Optionally, **Settings → Secrets and variables → Actions**, add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` if you want the deployed build to talk to a real Supabase project. Without them the build still succeeds and the offline QR record/transfer flow works fully — only the optional online save/lookup features are inert.
+
+Notes on the static export:
+
+- The build sets `basePath`/`assetPrefix` to `/Med-Link` when `GITHUB_PAGES=true` (set by the workflow), so assets resolve correctly under `https://abtv-uk.github.io/Med-Link/`.
+- `/patient/[id]` is a dynamic route, but static export can only pre-render known paths, so it pre-renders a single placeholder shell. A custom 404 page (`scripts/gh-pages-404.html`, copied over Next's generated `out/404.html` by the `postbuild` script) redirects any unmatched `/patient/<id>` URL to that shell with the real ID passed as `?id=...`, which the page reads client-side.
+- Note: the in-app "generate QR from saved patient" action (`generateQRFromPatient` in `app/page.tsx`) currently encodes a hardcoded Vercel URL rather than the current origin, so those particular QR codes won't point at the GitHub Pages deployment as-is.
 
 ## License
 
