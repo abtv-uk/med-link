@@ -2,7 +2,7 @@
 
 An offline-first tool for first responders to record a patient's A-E primary survey assessment and hand it off to the next clinician via a QR code — no network connection required at the point of care.
 
-**Live demo:** https://abtv-uk.github.io/Med-Link/ (deploys automatically from `main` via GitHub Actions — see [Deployment](#deployment) below; the URL goes live after the first successful workflow run and Pages being enabled in repo settings).
+**Live demo:** https://abtv-uk.github.io/med-link/ (deploys automatically from `main` via GitHub Actions — see [Deployment](#deployment) below; the URL goes live after the first successful workflow run and Pages being enabled in repo settings).
 
 ## The problem
 
@@ -56,9 +56,9 @@ One-time setup, in the repo's GitHub settings:
 
 Notes on the static export:
 
-- The build sets `basePath`/`assetPrefix` to `/Med-Link` when `GITHUB_PAGES=true` (set by the workflow), so assets resolve correctly under `https://abtv-uk.github.io/Med-Link/`.
+- The build sets `basePath`/`assetPrefix` to `/med-link` when `GITHUB_PAGES=true` (set by the workflow), so assets resolve correctly under `https://abtv-uk.github.io/med-link/`.
 - `/patient/[id]` is a dynamic route, but static export can only pre-render known paths, so it pre-renders a single placeholder shell. A custom 404 page (`scripts/gh-pages-404.html`, copied over Next's generated `out/404.html` by the `postbuild` script) redirects any unmatched `/patient/<id>` URL to that shell with the real ID passed as `?id=...`, which the page reads client-side.
-- QR codes generated from a saved patient (`generateQRFromPatient` in `app/page.tsx`) are built from `window.location.origin` plus `NEXT_PUBLIC_BASE_PATH` (set to `/Med-Link` on GitHub Pages), so they point at wherever the app is actually running rather than a hardcoded URL.
+- QR codes generated from a saved patient (`generateQRFromPatient` in `app/page.tsx`) are built from `window.location.origin` plus `NEXT_PUBLIC_BASE_PATH` (set to `/med-link` on GitHub Pages), so they point at wherever the app is actually running rather than a hardcoded URL.
 
 ## License
 

@@ -8,7 +8,7 @@
       // like /patient/<id>). Redirect to the pre-built page for that route,
       // keeping the original id in a query param so the client can read it.
       (function () {
-        var basePath = "/Med-Link";
+        var basePath = "/med-link";
         var path = window.location.pathname.slice(basePath.length);
         var match = path.match(/^\/patient\/([^/]+)\/?$/);
         if (match) {
